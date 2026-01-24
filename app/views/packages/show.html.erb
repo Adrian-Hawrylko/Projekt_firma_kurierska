@@ -25,7 +25,7 @@
 <p>
   <strong>Courier:</strong>
   <% if @package.courier.present? %>
-    <%= link_to "#{@package.courier.first_name} #{@package.courier.last_name}", @package.courier %>
+    <%= link_to "#{@package.courier.first_name} #{@package.courier.last_name}", courier_path(@package.courier_id) %>
   <% else %>
     (no courier)
   <% end %>
