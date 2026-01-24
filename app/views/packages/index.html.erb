@@ -1,0 +1,62 @@
+<div class="page-header">
+  <h1>Packages</h1>
+  <%= link_to "New package", new_package_path,
+              class: "btn btn-primary",
+              data: { turbo_frame: "package_form" } %>
+</div>
+
+<div class="two-columns">
+  <!-- LEWA kolumna: lista paczek -->
+  <div class="card">
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Tracking</th>
+          <th>Courier</th>
+          <th>Status</th>
+          <th>Weight</th>
+          <th class="actions-cell">Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <% @packages.each do |package| %>
+          <tr>
+            <td><%= link_to package.tracking_number, package %></td>
+            <td>
+              <% if package.courier %>
+                <%= "#{package.courier.first_name} #{package.courier.last_name}" %>
+              <% else %>
+                -
+              <% end %>
+            </td>
+            <td><%= package.status %></td>
+            <td><%= package.weight %></td>
+            <td class="actions-cell">
+              <%= link_to "Edit", edit_package_path(package),
+                          class: "btn btn-secondary btn-sm",
+                          data: { turbo_frame: "package_form" } %>
+
+              <%= button_to "Delete", package,
+                            method: :delete,
+                            form: { data: { turbo_confirm: "Are you sure?" } },
+                            class: "btn btn-danger btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRAWA kolumna: Turbo Frame na formularz -->
+  <div class="card">
+    <%= turbo_frame_tag "package_form" do %>
+      <p class="muted">
+        Click <strong>New package</strong> or <strong>Edit</strong> to open the form here
+        without reloading the page.
+      </p>
+    <% end %>
+  </div>
+</div>

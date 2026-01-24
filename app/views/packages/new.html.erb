@@ -1,0 +1,9 @@
+<div class="page-header">
+  <h1>New package</h1>
+</div>
+
+<div class="card">
+  <%= turbo_frame_tag "package_form" do %>
+    <%= render "form", package: @package %>
+  <% end %>
+</div>

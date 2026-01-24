@@ -1,0 +1,65 @@
+<%= form_with(model: package, local: true, class: "form") do |form| %>
+  <% if package.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(package.errors.count, "error") %> prohibited this package from being saved:</h2>
+
+      <ul>
+        <% package.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Dane paczki -->
+  <div class="field">
+    <%= form.label :tracking_number, "Tracking number" %>
+    <%= form.text_field :tracking_number, class: "input" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :sender_address, "Sender address" %>
+    <%= form.text_field :sender_address, class: "input" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :receiver_address, "Receiver address" %>
+    <%= form.text_field :receiver_address, class: "input" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :status, "Status" %>
+    <%= form.text_field :status, class: "input" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :weight, "Weight" %>
+    <%= form.number_field :weight, step: 0.1, class: "input" %>
+  </div>
+
+  <!-- Kurier -->
+  <div class="field">
+    <%= form.label :courier_id, "Courier" %>
+    <%= form.collection_select :courier_id, Courier.all, :id,
+                               :first_name, { prompt: "Choose courier" },
+                               { class: "select" } %>
+  </div>
+
+  <!-- Usługi dodatkowe (wiele-do-wielu) -->
+  <div class="field">
+    <%= form.label :additional_service_ids, "Additional services" %>
+    <div class="checkbox-group">
+      <%= form.collection_check_boxes :additional_service_ids,
+                                      AdditionalService.all, :id, :name do |b| %>
+        <label class="checkbox-row">
+          <%= b.check_box %>
+          <span><%= b.text %></span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
