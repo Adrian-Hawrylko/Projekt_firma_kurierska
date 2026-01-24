@@ -25,6 +25,7 @@ class PackagesController < ApplicationController
 
     respond_to do |format|
       if @package.save
+        @package.reload
         format.html { redirect_to @package, notice: "Package was successfully created." }
         format.json { render :show, status: :created, location: @package }
       else
@@ -38,6 +39,7 @@ class PackagesController < ApplicationController
   def update
     respond_to do |format|
       if @package.update(package_params)
+        @package.reload
         format.html { redirect_to @package, notice: "Package was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @package }
       else
